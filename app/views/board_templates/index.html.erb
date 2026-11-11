@@ -1,0 +1,36 @@
+<nav aria-label="breadcrumb">
+  <ul>
+    <li>Home</li>
+  </ul>
+</nav>
+
+<div class="card">
+  <header>
+    All boards
+  </header>
+  <ul>
+    <% @list_of_boards.each do |a_board| %>
+      <li>
+        <a href="/boards/<%= a_board.id %>">
+          <%= a_board.name %>
+        </a>
+      </li>
+    <% end %>
+  </ul>
+</div>
+
+<div class="card">
+  <header>Add a new board</header>
+
+  <form action="/insert_board" method="post">
+    <label for="name_field">
+      Name
+    </label>
+
+    <input type="text" id="name_field" name="name_param" placeholder="Enter a name for your board...">
+
+    <button type="submit">
+      Create board
+    </button>
+  </form>
+</div>

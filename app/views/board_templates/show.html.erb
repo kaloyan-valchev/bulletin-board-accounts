@@ -1,0 +1,104 @@
+<nav aria-label="breadcrumb">
+  <ul>
+    <li><a href="/">Home</a></li>
+    <li><%= @the_board.name %></li>
+  </ul>
+</nav>
+
+<div class="card">
+  <header>
+    Active listings
+  </header>
+
+  <div class="overflow-auto">
+    <table>
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Body</th>
+          <th>Expires on</th>
+          <th>Posted on</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <% @active_listings.each do |a_listing| %>
+          <tr>
+            <td><%= a_listing.title %></td>
+            <td><%= a_listing.body %></td>
+            <td><%= a_listing.expires_on.strftime("%b %e, %Y") %></td>
+            <td><%= a_listing.created_at.strftime("%b %e, %Y") %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card">
+  <header>
+    Add a new listing
+  </header>
+
+  <form action="/insert_listing" method="post">
+    <div>
+      <label for="title_field">
+        Title
+      </label>
+
+      <input type="text" id="title_field" name="title_param" placeholder="Enter a title for the listing...">
+    </div>
+
+    <div>
+      <label for="body_field">
+        Body
+      </label>
+
+      <textarea id="body_field" name="body_param" rows="3" placeholder="Enter a body for the listing..."></textarea>
+    </div>
+
+    <div>
+      <label for="expires_on_field">
+        Expires on
+      </label>
+
+      <input type="date" id="expires_on_field" name="expires_on_param">
+    </div>
+
+    <input type="hidden" id="board_id_field" name="board_id_param" value="<%= @the_board.id %>">
+
+    <button type="submit">
+      Create listing
+    </button>
+  </form>
+</div>
+
+<div class="card">
+  <header>
+    Expired listings
+  </header>
+
+  <div class="overflow-auto">
+    <table>
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Body</th>
+          <th>Expired on</th>
+          <th>Posted on</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <% @expired_listings.each do |a_listing| %>
+          <tr>
+            <td><%= a_listing.title %></td>
+            <td><%= a_listing.body %></td>
+            <td><%= a_listing.expires_on.strftime("%b %e, %Y") %></td>
+            <td><%= a_listing.created_at.strftime("%b %e, %Y") %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>
