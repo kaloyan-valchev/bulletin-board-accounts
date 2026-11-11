@@ -19,6 +19,7 @@
   </ul>
 </div>
 
+<% if current_user.present? %>
 <div class="card">
   <header>Add a new board</header>
 
@@ -34,3 +35,8 @@
     </button>
   </form>
 </div>
+<% else %>
+  <p>
+    Must be <a href="/users/sign_in">signed in</a> to add a new board.
+  </p>
+<% end %>

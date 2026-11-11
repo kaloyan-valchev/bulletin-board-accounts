@@ -9,11 +9,14 @@
 #  created_at :datetime         not null
 #  updated_at :datetime         not null
 #  board_id   :integer
+#  user_id    :integer
 #
 class Listing < ApplicationRecord
   validates(:title, presence: true)
   validates(:body, presence: true)
   validates(:expires_on, presence: true)
+  validates(:user_id, presence: true)
 
   belongs_to(:board, class_name: "Board", foreign_key: "board_id")
+  belongs_to(:owner, class_name: "User", foreign_key: "user_id")
 end

@@ -1,10 +1,14 @@
 Rails.application.routes.draw do
+  devise_for :users
   get("/", { :controller => "boards", :action => "index" })
 
   # Routes for the Listing resource:
 
   # CREATE
   post("/insert_listing", { :controller => "listings", :action => "create" })
+
+  # DELETE
+  get("/delete_listing/:path_id", { :controller => "listings", :action => "destroy" })
 
   #------------------------------
 

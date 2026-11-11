@@ -5,6 +5,10 @@
   </ul>
 </nav>
 
+<p>
+  Managed by <%= @the_board.owner.username %>
+</p>
+
 <div class="card">
   <header>
     Active listings
@@ -16,6 +20,7 @@
         <tr>
           <th>Title</th>
           <th>Body</th>
+          <th>Listed by</th>
           <th>Expires on</th>
           <th>Posted on</th>
         </tr>
@@ -26,6 +31,13 @@
           <tr>
             <td><%= a_listing.title %></td>
             <td><%= a_listing.body %></td>
+            <td>
+              <%= a_listing.owner.username %>
+
+              <% if current_user == a_listing.owner || current_user == @the_board.owner %>
+                <a href="/delete_listing/<%= a_listing.id %>">Delete listing</a>
+              <% end %>
+            </td>
             <td><%= a_listing.expires_on.strftime("%b %e, %Y") %></td>
             <td><%= a_listing.created_at.strftime("%b %e, %Y") %></td>
           </tr>
@@ -35,43 +47,49 @@
   </div>
 </div>
 
-<div class="card">
-  <header>
-    Add a new listing
-  </header>
+<% if current_user.present? %>
+  <div class="card">
+    <header>
+      Add a new listing
+    </header>
 
-  <form action="/insert_listing" method="post">
-    <div>
-      <label for="title_field">
-        Title
-      </label>
+    <form action="/insert_listing" method="post">
+      <div>
+        <label for="title_field">
+          Title
+        </label>
 
-      <input type="text" id="title_field" name="title_param" placeholder="Enter a title for the listing...">
-    </div>
+        <input type="text" id="title_field" name="title_param" placeholder="Enter a title for the listing...">
+      </div>
 
-    <div>
-      <label for="body_field">
-        Body
-      </label>
+      <div>
+        <label for="body_field">
+          Body
+        </label>
 
-      <textarea id="body_field" name="body_param" rows="3" placeholder="Enter a body for the listing..."></textarea>
-    </div>
+        <textarea id="body_field" name="body_param" rows="3" placeholder="Enter a body for the listing..."></textarea>
+      </div>
 
-    <div>
-      <label for="expires_on_field">
-        Expires on
-      </label>
+      <div>
+        <label for="expires_on_field">
+          Expires on
+        </label>
 
-      <input type="date" id="expires_on_field" name="expires_on_param">
-    </div>
+        <input type="date" id="expires_on_field" name="expires_on_param">
+      </div>
 
-    <input type="hidden" id="board_id_field" name="board_id_param" value="<%= @the_board.id %>">
+      <input type="hidden" id="board_id_field" name="board_id_param" value="<%= @the_board.id %>">
 
-    <button type="submit">
-      Create listing
-    </button>
-  </form>
-</div>
+      <button type="submit">
+        Create listing
+      </button>
+    </form>
+  </div>
+<% else %>
+  <p>
+    Must be <a href="/users/sign_in">signed in</a> to add a new listing.
+  </p>
+<% end %>
 
 <div class="card">
   <header>
@@ -84,6 +102,7 @@
         <tr>
           <th>Title</th>
           <th>Body</th>
+          <th>Listed by</th>
           <th>Expired on</th>
           <th>Posted on</th>
         </tr>
@@ -94,6 +113,13 @@
           <tr>
             <td><%= a_listing.title %></td>
             <td><%= a_listing.body %></td>
+            <td>
+              <%= a_listing.owner.username %>
+
+              <% if current_user == a_listing.owner || current_user == @the_board.owner %>
+                <a href="/delete_listing/<%= a_listing.id %>">Delete listing</a>
+              <% end %>
+            </td>
             <td><%= a_listing.expires_on.strftime("%b %e, %Y") %></td>
             <td><%= a_listing.created_at.strftime("%b %e, %Y") %></td>
           </tr>
